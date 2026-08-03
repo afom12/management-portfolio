@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Afomiya Ketsella | Management Graduate</title>
+<meta name="description" content="Afomiya Ketsella — Management graduate specializing in administration, customer service, marketing, HR support, and business operations. Available for professional opportunities." />
+<meta name="keywords" content="Afomiya Ketsella, Management Graduate, Business Administration, HR Support, Marketing, Customer Service" />
+<meta property="og:title" content="Afomiya Ketsella | Management Graduate" />
+<meta property="og:description" content="Portfolio of Afomiya Ketsella, a Management graduate ready to contribute to organizational success." />
+<meta property="og:type" content="website" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+
+<style>
+  :root{
+    --navy:#0F172A;
+    --navy-2:#16213E;
+    --white:#FFFFFF;
+    --gold:#D4AF37;
+    --gold-soft:#E8CB6A;
+    --bg:#F8FAFC;
+  }
+  html.dark{
+    --bg:#0B1220;
+  }
+  *{ box-sizing:border-box; }
+  body{
+    font-family:'Inter', sans-serif;
+    background:var(--bg);
+    color:var(--navy);
+    overflow-x:hidden;
+    transition: background .4s ease, color .4s ease;
+  }
+  html.dark body{ color:#E7EAF0; }
+  h1,h2,h3,h4,.font-display{ font-family:'Poppins', sans-serif; }
+
+  ::selection{ background: var(--gold); color:var(--navy); }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar{ width:9px; }
+  ::-webkit-scrollbar-track{ background:transparent; }
+  ::-webkit-scrollbar-thumb{ background: var(--gold); border-radius:10px; }
+
+  /* Scroll progress bar */
+  #scroll-progress{
+    position:fixed; top:0; left:0; height:3px; width:0%;
+    background: linear-gradient(90deg, var(--gold), var(--gold-soft));
+    z-index:9999; transition: width .08s ease-out;
+  }
+
+  /* Reveal animations */
+  .reveal{ opacity:0; transform: translateY(36px); transition: opacity .8s cubic-bezier(.2,.7,.2,1), transform .8s cubic-bezier(.2,.7,.2,1); }
+  .reveal.in{ opacity:1; transform: translateY(0); }
+  .reveal-left{ opacity:0; transform: translateX(-40px); transition: opacity .8s cubic-bezier(.2,.7,.2,1), transform .8s cubic-bezier(.2,.7,.2,1); }
+  .reveal-left.in{ opacity:1; transform: translateX(0); }
+  .reveal-right{ opacity:0; transform: translateX(40px); transition: opacity .8s cubic-bezier(.2,.7,.2,1), transform .8s cubic-bezier(.2,.7,.2,1); }
+  .reveal-right.in{ opacity:1; transform: translateX(0); }
+  .reveal-scale{ opacity:0; transform: scale(.9); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1); }
+  .reveal-scale.in{ opacity:1; transform: scale(1); }
+
+  @media (prefers-reduced-motion: reduce){
+    .reveal, .reveal-left, .reveal-right, .reveal-scale{ transition:none !important; opacity:1 !important; transform:none !important; }
+    .float-shape, .typing-cursor{ animation:none !important; }
+  }
+
+  /* Card hover lift */
+  .lift{ transition: transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s ease, border-color .35s ease; }
+  .lift:hover{ transform: translateY(-8px); box-shadow: 0 22px 45px -18px rgba(15,23,42,.35); }
+
+  /* Glassmorphism */
+  .glass{
+    background: rgba(255,255,255,0.6);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(212,175,55,0.25);
+  }
+  html.dark .glass{
+    background: rgba(22,33,62,0.55);
+    border: 1px solid rgba(212,175,55,0.18);
+  }
+
+  /* Gold gradient text */
+  .gold-text{
+    background: linear-gradient(120deg, #D4AF37, #F3E3A0 50%, #D4AF37);
+    -webkit-background-clip: text; background-clip:text; color:transparent;
+  }
+
+  /* Floating shapes */
+  .float-shape{ animation: floaty 8s ease-in-out infinite; }
+  .float-shape.delay-1{ animation-delay: 1.2s; }
+  .float-shape.delay-2{ animation-delay: 2.4s; }
+  @keyframes floaty{
+    0%,100%{ transform: translateY(0) translateX(0) rotate(0deg); }
+    50%{ transform: translateY(-24px) translateX(10px) rotate(6deg); }
+  }
+
+  /* Typing effect cursor */
+  .typing-cursor{ display:inline-block; width:2px; background: var(--gold); margin-left:2px; animation: blink 1s step-end infinite; }
+  @keyframes blink{ 50%{ opacity:0; } }
+
+  /* Active nav link */
+  .nav-link{ position:relative; }
+  .nav-link::after{
+    content:''; position:absolute; left:0; bottom:-6px; height:2px; width:0%;
+    background: var(--gold); transition: width .3s ease;
+  }
+  .nav-link.active::after, .nav-link:hover::after{ width:100%; }
+  .nav-link.active{ color: var(--gold) !important; }
+
+  /* Loader */
+  #loader{
+    position:fixed; inset:0; z-index:99999; background: var(--navy);
+    display:flex; align-items:center; justify-content:center; flex-direction:column; gap:16px;
+    transition: opacity .6s ease, visibility .6s ease;
+  }
+  .loader-ring{
+    width:56px; height:56px; border-radius:50%;
+    border: 3px solid rgba(212,175,55,0.2); border-top-color: var(--gold);
+    animation: spin 0.9s linear infinite;
+  }
+  @keyframes spin{ to{ transform: rotate(360deg); } }
+
+  /* Progress bar fill animation */
+  .lang-bar-fill{ width:0%; transition: width 1.4s cubic-bezier(.2,.8,.2,1); }
+
+  /* Back to top */
+  #backToTop{ transition: opacity .3s ease, transform .3s ease, visibility .3s ease; }
+
+  .section-eyebrow{
+    letter-spacing: .22em;
+  }
+
+  .grain{
+    background-image: radial-gradient(rgba(212,175,55,0.06) 1px, transparent 1px);
+    background-size: 22px 22px;
+  }
+</style>
+</head>
+<body class="bg-[var(--bg)]">
+
+<!-- Loader -->
+<div id="loader">
+  <div class="loader-ring"></div>
+  <p class="font-display text-[var(--gold)] tracking-[0.3em] text-xs uppercase">Afomiya Ketsella</p>
+</div>
+
+<!-- Scroll progress -->
+<div id="scroll-progress"></div>
+
+<!-- NAVBAR -->
+<header id="navbar" class="fixed top-0 left-0 w-full z-50 transition-all duration-500">
+  <nav class="max-w-7xl mx-auto flex items-center justify-between px-6 md:px-10 py-4">
+    <a href="#home" class="font-display font-bold text-xl tracking-wide" id="brand">
+      Afomiya<span class="gold-text">.</span>
+    </a>
+    <ul class="hidden lg:flex items-center gap-8 font-medium text-sm" id="navLinks">
+      <li><a href="#home" class="nav-link">Home</a></li>
+      <li><a href="#about" class="nav-link">About</a></li>
+      <li><a href="#education" class="nav-link">Education</a></li>
+      <li><a href="#skills" class="nav-link">Skills</a></li>
+      <li><a href="#strengths" class="nav-link">Strengths</a></li>
+      <li><a href="#certificates" class="nav-link">Certificates</a></li>
+      <li><a href="#services" class="nav-link">Services</a></li>
+      <li><a href="#contact" class="nav-link">Contact</a></li>
+    </ul>
+    <div class="flex items-center gap-3">
+      <button id="themeToggle" aria-label="Toggle dark mode" class="w-10 h-10 rounded-full grid place-items-center border border-[var(--gold)]/40 hover:bg-[var(--gold)]/10 transition">
+        <i data-lucide="moon" class="w-4 h-4" id="themeIcon"></i>
+      </button>
+      <button id="menuBtn" class="lg:hidden w-10 h-10 rounded-full grid place-items-center border border-[var(--gold)]/40" aria-label="Open menu">
+        <i data-lucide="menu" class="w-5 h-5"></i>
+      </button>
+    </div>
+  </nav>
+  <!-- Mobile menu -->
+  <div id="mobileMenu" class="lg:hidden hidden flex-col gap-1 px-6 pb-6 font-medium">
+    <a href="#home" class="mobile-link py-2 border-b border-[var(--gold)]/10">Home</a>
+    <a href="#about" class="mobile-link py-2 border-b border-[var(--gold)]/10">About</a>
+    <a href="#education" class="mobile-link py-2 border-b border-[var(--gold)]/10">Education</a>
+    <a href="#skills" class="mobile-link py-2 border-b border-[var(--gold)]/10">Skills</a>
+    <a href="#strengths" class="mobile-link py-2 border-b border-[var(--gold)]/10">Strengths</a>
+    <a href="#certificates" class="mobile-link py-2 border-b border-[var(--gold)]/10">Certificates</a>
+    <a href="#services" class="mobile-link py-2 border-b border-[var(--gold)]/10">Services</a>
+    <a href="#contact" class="mobile-link py-2">Contact</a>
+  </div>
+</header>
+
+<!-- HERO -->
+<section id="home" class="relative min-h-screen flex items-center pt-28 pb-16 overflow-hidden" style="background: radial-gradient(1200px 600px at 80% -10%, rgba(212,175,55,0.15), transparent), var(--navy);">
+  <!-- floating shapes -->
+  <div class="absolute -top-10 -left-10 w-72 h-72 rounded-full border border-[var(--gold)]/20 float-shape"></div>
+  <div class="absolute bottom-10 left-1/3 w-40 h-40 rounded-full bg-[var(--gold)]/10 blur-2xl float-shape delay-1"></div>
+  <div class="absolute top-1/4 right-10 w-24 h-24 border border-[var(--gold)]/30 rotate-45 float-shape delay-2"></div>
+  <div class="absolute inset-0 grain opacity-40"></div>
+
+  <div class="max-w-7xl mx-auto px-6 md:px-10 grid lg:grid-cols-2 gap-16 items-center relative z-10">
+    <!-- Left: portrait -->
+    <div class="reveal-left flex justify-center lg:justify-start order-2 lg:order-1">
+      <div class="relative">
+        <div class="absolute -inset-4 rounded-full border border-[var(--gold)]/40 float-shape"></div>
+        <div class="absolute -inset-8 rounded-full border border-[var(--gold)]/15 float-shape delay-1"></div>
+        <div class="w-64 h-64 md:w-80 md:h-80 rounded-full overflow-hidden ring-4 ring-[var(--gold)] shadow-[0_20px_60px_-15px_rgba(212,175,55,0.5)]">
+    <img
+        src="profile.png"
+        alt="Afomiya Ketsella"
+        class="w-full h-full object-cover"
+    >
+</div>
+        <div class="absolute -bottom-4 -right-2 md:right-2 bg-[var(--gold)] text-[var(--navy)] font-display font-semibold text-sm px-5 py-2 rounded-full shadow-lg">
+          Class of 2026
+        </div>
+      </div>
+    </div>
+
+    <!-- Right: text -->
+    <div class="order-1 lg:order-2 text-white">
+      <p class="reveal section-eyebrow text-[var(--gold)] text-xs md:text-sm uppercase font-semibold mb-4">Portfolio &middot; Management Professional</p>
+      <h1 class="reveal font-display font-extrabold text-4xl md:text-6xl leading-tight mb-3">
+        Afomiya <span class="gold-text">Ketsella</span>
+      </h1>
+      <h2 class="reveal font-display text-xl md:text-2xl text-slate-300 font-medium mb-6 min-h-[2.5rem]">
+        <span id="typingText"></span><span class="typing-cursor">&nbsp;</span>
+      </h2>
+      <p class="reveal text-slate-300 leading-relaxed max-w-xl mb-8 text-[15px] md:text-base">
+        I am a Management graduate with a strong passion for business administration, customer service, marketing, and human resource management. I enjoy working with people, solving problems, and contributing to organizational success. I am eager to begin my professional career and continue learning in a dynamic work environment.
+      </p>
+      <div class="reveal flex flex-wrap gap-4 mb-12">
+        <a href="#contact" id="downloadCvBtn" class="inline-flex items-center gap-2 bg-[var(--gold)] text-[var(--navy)] font-display font-semibold px-7 py-3.5 rounded-2xl hover:shadow-[0_10px_30px_-8px_rgba(212,175,55,0.6)] hover:-translate-y-0.5 transition-all duration-300">
+          <i data-lucide="download" class="w-4 h-4"></i> Download CV
+        </a>
+        <a href="#contact" class="inline-flex items-center gap-2 border border-white/25 text-white font-display font-semibold px-7 py-3.5 rounded-2xl hover:border-[var(--gold)] hover:text-[var(--gold)] transition-all duration-300">
+          <i data-lucide="mail" class="w-4 h-4"></i> Contact Me
+        </a>
+      </div>
+
+      <!-- Stats -->
+      <div class="reveal grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6 max-w-2xl">
+        <div class="glass rounded-2xl p-4 text-center">
+          <i data-lucide="graduation-cap" class="w-5 h-5 text-[var(--gold)] mx-auto mb-2"></i>
+          <p class="font-display font-bold text-white text-sm">Management</p>
+          <p class="text-slate-400 text-xs">Graduate</p>
+        </div>
+        <div class="glass rounded-2xl p-4 text-center">
+          <i data-lucide="zap" class="w-5 h-5 text-[var(--gold)] mx-auto mb-2"></i>
+          <p class="font-display font-bold text-white text-sm">Fast</p>
+          <p class="text-slate-400 text-xs">Learner</p>
+        </div>
+        <div class="glass rounded-2xl p-4 text-center">
+          <i data-lucide="message-circle" class="w-5 h-5 text-[var(--gold)] mx-auto mb-2"></i>
+          <p class="font-display font-bold text-white text-sm">Strong</p>
+          <p class="text-slate-400 text-xs">Communicator</p>
+        </div>
+        <div class="glass rounded-2xl p-4 text-center">
+          <i data-lucide="users" class="w-5 h-5 text-[var(--gold)] mx-auto mb-2"></i>
+          <p class="font-display font-bold text-white text-sm">Team</p>
+          <p class="text-slate-400 text-xs">Player</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <a href="#about" class="absolute bottom-6 left-1/2 -translate-x-1/2 text-[var(--gold)]/70 animate-bounce hidden md:block">
+    <i data-lucide="chevron-down" class="w-6 h-6"></i>
+  </a>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="py-24 md:py-32 px-6 md:px-10 relative">
+  <div class="max-w-5xl mx-auto text-center">
+    <p class="reveal section-eyebrow text-[var(--gold)] text-xs md:text-sm uppercase font-semibold mb-3">Get to know me</p>
+    <h2 class="reveal font-display font-bold text-3xl md:text-4xl mb-12">About Me</h2>
+    <div class="reveal-scale glass rounded-[20px] p-8 md:p-12 shadow-[0_20px_60px_-25px_rgba(15,23,42,0.35)] border border-[var(--gold)]/20 bg-white/70">
+      <i data-lucide="quote" class="w-8 h-8 text-[var(--gold)] mx-auto mb-6"></i>
+      <p class="text-slate-700 text-base md:text-lg leading-relaxed">
+        I am a motivated Management graduate with a strong interest in administration, customer service, marketing, human resources, and business operations. I enjoy solving problems, working collaboratively, and supporting organizational growth. I am committed to continuous learning, maintaining professionalism, and delivering quality results.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education" class="py-24 md:py-32 px-6 md:px-10 bg-white/60">
+  <div class="max-w-4xl mx-auto">
+    <div class="text-center mb-16">
+      <p class="reveal section-eyebrow text-[var(--gold)] text-xs md:text-sm uppercase font-semibold mb-3">Academic Background</p>
+      <h2 class="reveal font-display font-bold text-3xl md:text-4xl">Education</h2>
+    </div>
+    <div class="relative pl-10 md:pl-0">
+      <div class="hidden md:block absolute left-1/2 top-0 bottom-0 w-px bg-gradient-to-b from-transparent via-[var(--gold)]/50 to-transparent -translate-x-1/2"></div>
+      <div class="md:hidden absolute left-3 top-0 bottom-0 w-px bg-gradient-to-b from-transparent via-[var(--gold)]/50 to-transparent"></div>
+
+      <div class="reveal-scale relative md:grid md:grid-cols-2 md:gap-10 items-center">
+        <div class="md:text-right md:pr-10">
+          <div class="inline-block bg-white rounded-[18px] border border-[var(--gold)]/25 shadow-lg p-6 lift">
+            <div class="flex md:justify-end items-center gap-3 mb-3">
+              <i data-lucide="graduation-cap" class="w-6 h-6 text-[var(--gold)]"></i>
+              <h3 class="font-display font-semibold text-lg">Bachelor's Degree in Management</h3>
+            </div>
+            <p class="text-slate-500 text-sm mb-1">Institution: <span class="italic">Tis Abbay College</span></p>
+            <p class="text-slate-500 text-sm">Graduation Year: <span class="font-semibold text-[var(--navy)]">2026</span></p>
+          </div>
+        </div>
+        <div class="hidden md:block"></div>
+        <div class="absolute left-3 md:left-1/2 top-6 md:-translate-x-1/2 w-4 h-4 rounded-full bg-[var(--gold)] ring-4 ring-white shadow"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" class="py-24 md:py-32 px-6 md:px-10">
+  <div class="max-w-7xl mx-auto">
+    <div class="text-center mb-16">
+      <p class="reveal section-eyebrow text-[var(--gold)] text-xs md:text-sm uppercase font-semibold mb-3">What I bring</p>
+      <h2 class="reveal font-display font-bold text-3xl md:text-4xl">Professional Skills</h2>
+    </div>
+    <div id="skillsGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 md:gap-5">
+      <!-- injected by JS -->
+    </div>
+  </div>
+</section>
+
+<!-- STRENGTHS -->
+<section class="py-24 md:py-32 px-6 md:px-10" style="background: var(--navy);">
+  <div class="max-w-7xl mx-auto" id="strengths">
+    <div class="text-center mb-16">
+      <p class="reveal section-eyebrow text-[var(--gold)] text-xs md:text-sm uppercase font-semibold mb-3">Character</p>
+      <h2 class="reveal font-display font-bold text-3xl md:text-4xl text-white">Strengths</h2>
+    </div>
+    <div id="strengthsGrid" class="grid grid-cols-2 md:grid-cols-4 gap-5"></div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="py-24 md:py-32 px-6 md:px-10">
+  <div class="max-w-4xl mx-auto text-center">
+    <p class="reveal section-eyebrow text-[var(--gold)] text-xs md:text-sm uppercase font-semibold mb-3">Career Journey</p>
+    <h2 class="reveal font-display font-bold text-3xl md:text-4xl mb-12">Experience</h2>
+    <div class="reveal-scale relative rounded-[20px] p-10 md:p-14 bg-gradient-to-br from-[var(--navy)] to-[var(--navy-2)] overflow-hidden">
+      <div class="absolute -top-10 -right-10 w-40 h-40 rounded-full bg-[var(--gold)]/10 blur-3xl"></div>
+      <i data-lucide="rocket" class="w-10 h-10 text-[var(--gold)] mx-auto mb-6"></i>
+      <h3 class="font-display font-semibold text-white text-xl md:text-2xl mb-4">Ready for My First Opportunity</h3>
+      <p class="text-slate-300 leading-relaxed max-w-2xl mx-auto">
+        Currently seeking my first professional opportunity where I can contribute my knowledge, develop new skills, and grow within a respected organization.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATES -->
+<section id="certificates" class="py-24 md:py-32 px-6 md:px-10 bg-white/60">
+  <div class="max-w-7xl mx-auto">
+    <div class="text-center mb-16">
+      <p class="reveal section-eyebrow text-[var(--gold)] text-xs md:text-sm uppercase font-semibold mb-3">Credentials</p>
+      <h2 class="reveal font-display font-bold text-3xl md:text-4xl">Certificates</h2>
+    </div>
+    <div id="certGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+  </div>
+</section>
+
+<!-- LANGUAGES -->
+<section class="py-24 md:py-32 px-6 md:px-10">
+  <div class="max-w-3xl mx-auto">
+    <div class="text-center mb-16">
+      <p class="reveal section-eyebrow text-[var(--gold)] text-xs md:text-sm uppercase font-semibold mb-3">Communication</p>
+      <h2 class="reveal font-display font-bold text-3xl md:text-4xl">Languages</h2>
+    </div>
+    <div id="langList" class="space-y-8"></div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services" class="py-24 md:py-32 px-6 md:px-10" style="background: var(--navy);">
+  <div class="max-w-7xl mx-auto">
+    <div class="text-center mb-16">
+      <p class="reveal section-eyebrow text-[var(--gold)] text-xs md:text-sm uppercase font-semibold mb-3">How I Can Help</p>
+      <h2 class="reveal font-display font-bold text-3xl md:text-4xl text-white">Services</h2>
+    </div>
+    <div id="servicesGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+  </div>
+</section>
+
+<!-- WHY HIRE ME -->
+<section class="py-24 md:py-32 px-6 md:px-10">
+  <div class="max-w-7xl mx-auto">
+    <div class="text-center mb-16">
+      <p class="reveal section-eyebrow text-[var(--gold)] text-xs md:text-sm uppercase font-semibold mb-3">The Case For Me</p>
+      <h2 class="reveal font-display font-bold text-3xl md:text-4xl">Why Hire Me</h2>
+    </div>
+    <div id="whyGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="py-24 md:py-32 px-6 md:px-10 bg-white/60">
+  <div class="max-w-6xl mx-auto">
+    <div class="text-center mb-16">
+      <p class="reveal section-eyebrow text-[var(--gold)] text-xs md:text-sm uppercase font-semibold mb-3">Let's Connect</p>
+      <h2 class="reveal font-display font-bold text-3xl md:text-4xl">Contact</h2>
+    </div>
+    <div class="grid lg:grid-cols-5 gap-10">
+      <div class="reveal-left lg:col-span-2 space-y-5">
+        <div class="flex items-start gap-4 bg-white rounded-2xl p-5 border border-[var(--gold)]/20 shadow-sm lift">
+          <div class="w-11 h-11 rounded-full bg-[var(--gold)]/15 grid place-items-center shrink-0">
+            <i data-lucide="phone" class="w-5 h-5 text-[var(--gold)]"></i>
+          </div>
+          <div>
+            <p class="font-display font-semibold text-sm">Phone</p>
+            <p class="text-slate-500 text-sm">+251 906956012</p>
+          </div>
+        </div>
+        <div class="flex items-start gap-4 bg-white rounded-2xl p-5 border border-[var(--gold)]/20 shadow-sm lift">
+          <div class="w-11 h-11 rounded-full bg-[var(--gold)]/15 grid place-items-center shrink-0">
+            <i data-lucide="mail" class="w-5 h-5 text-[var(--gold)]"></i>
+          </div>
+          <div>
+            <p class="font-display font-semibold text-sm">Email</p>
+            <p class="text-slate-500 text-sm">afomiyaketsella12@gmail.com</p>
+          </div>
+        </div>
+        <div class="flex items-start gap-4 bg-white rounded-2xl p-5 border border-[var(--gold)]/20 shadow-sm lift">
+          <div class="w-11 h-11 rounded-full bg-[var(--gold)]/15 grid place-items-center shrink-0">
+            <i data-lucide="linkedin" class="w-5 h-5 text-[var(--gold)]"></i>
+          </div>
+          <div>
+            <p class="font-display font-semibold text-sm">LinkedIn</p>
+            <p class="text-slate-500 text-sm">linkedin.com/in/afom12</p>
+          </div>
+        </div>
+        <div class="flex items-start gap-4 bg-white rounded-2xl p-5 border border-[var(--gold)]/20 shadow-sm lift">
+          <div class="w-11 h-11 rounded-full bg-[var(--gold)]/15 grid place-items-center shrink-0">
+            <i data-lucide="map-pin" class="w-5 h-5 text-[var(--gold)]"></i>
+          </div>
+          <div>
+            <p class="font-display font-semibold text-sm">Address</p>
+            <p class="text-slate-500 text-sm">[Addis Ababa, Ethiopia]</p>
+          </div>
+        </div>
+      </div>
+
+      <form id="contactForm" class="reveal-right lg:col-span-3 bg-white rounded-[20px] border border-[var(--gold)]/20 shadow-lg p-8 space-y-5" novalidate>
+        <div class="grid sm:grid-cols-2 gap-5">
+          <div>
+            <label class="text-sm font-medium block mb-1.5" for="fname">Full Name</label>
+            <input id="fname" name="fname" type="text" placeholder="Your name" class="w-full rounded-xl border border-slate-200 focus:border-[var(--gold)] focus:ring-2 focus:ring-[var(--gold)]/20 outline-none px-4 py-3 text-sm transition" required>
+            <p class="err text-red-500 text-xs mt-1 hidden">Please enter your name.</p>
+          </div>
+          <div>
+            <label class="text-sm font-medium block mb-1.5" for="femail">Email</label>
+            <input id="femail" name="femail" type="email" placeholder="you@example.com" class="w-full rounded-xl border border-slate-200 focus:border-[var(--gold)] focus:ring-2 focus:ring-[var(--gold)]/20 outline-none px-4 py-3 text-sm transition" required>
+            <p class="err text-red-500 text-xs mt-1 hidden">Please enter a valid email.</p>
+          </div>
+        </div>
+        <div>
+          <label class="text-sm font-medium block mb-1.5" for="fsubject">Subject</label>
+          <input id="fsubject" name="fsubject" type="text" placeholder="How can I help?" class="w-full rounded-xl border border-slate-200 focus:border-[var(--gold)] focus:ring-2 focus:ring-[var(--gold)]/20 outline-none px-4 py-3 text-sm transition" required>
+          <p class="err text-red-500 text-xs mt-1 hidden">Please enter a subject.</p>
+        </div>
+        <div>
+          <label class="text-sm font-medium block mb-1.5" for="fmessage">Message</label>
+          <textarea id="fmessage" name="fmessage" rows="5" placeholder="Write your message..." class="w-full rounded-xl border border-slate-200 focus:border-[var(--gold)] focus:ring-2 focus:ring-[var(--gold)]/20 outline-none px-4 py-3 text-sm transition resize-none" required></textarea>
+          <p class="err text-red-500 text-xs mt-1 hidden">Please enter a message.</p>
+        </div>
+        <button type="submit" class="w-full md:w-auto inline-flex items-center justify-center gap-2 bg-[var(--navy)] text-white font-display font-semibold px-8 py-3.5 rounded-2xl hover:bg-[var(--gold)] hover:text-[var(--navy)] transition-all duration-300">
+          <i data-lucide="send" class="w-4 h-4"></i> Send Message
+        </button>
+        <p id="formSuccess" class="hidden text-emerald-600 text-sm font-medium flex items-center gap-2">
+          <i data-lucide="check-circle-2" class="w-4 h-4"></i> Thank you — your message has been noted!
+        </p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="py-14 px-6 md:px-10 text-slate-300" style="background: var(--navy);">
+  <div class="max-w-7xl mx-auto grid md:grid-cols-3 gap-10 items-start">
+    <div>
+      <p class="font-display font-bold text-xl text-white mb-3">Afomiya<span class="gold-text">.</span></p>
+      <p class="text-sm text-slate-400 max-w-xs">Designed with professionalism and passion.</p>
+      <div class="flex gap-3 mt-5">
+        <a href="#" aria-label="LinkedIn" class="w-9 h-9 rounded-full border border-[var(--gold)]/30 grid place-items-center hover:bg-[var(--gold)] hover:text-[var(--navy)] transition"><i data-lucide="linkedin" class="w-4 h-4"></i></a>
+        <a href="#" aria-label="Email" class="w-9 h-9 rounded-full border border-[var(--gold)]/30 grid place-items-center hover:bg-[var(--gold)] hover:text-[var(--navy)] transition"><i data-lucide="mail" class="w-4 h-4"></i></a>
+        <a href="#" aria-label="Phone" class="w-9 h-9 rounded-full border border-[var(--gold)]/30 grid place-items-center hover:bg-[var(--gold)] hover:text-[var(--navy)] transition"><i data-lucide="phone" class="w-4 h-4"></i></a>
+      </div>
+    </div>
+    <div>
+      <p class="font-display font-semibold text-white mb-3 text-sm uppercase tracking-wider">Quick Links</p>
+      <ul class="space-y-2 text-sm text-slate-400">
+        <li><a href="#about" class="hover:text-[var(--gold)] transition">About</a></li>
+        <li><a href="#education" class="hover:text-[var(--gold)] transition">Education</a></li>
+        <li><a href="#skills" class="hover:text-[var(--gold)] transition">Skills</a></li>
+        <li><a href="#services" class="hover:text-[var(--gold)] transition">Services</a></li>
+        <li><a href="#contact" class="hover:text-[var(--gold)] transition">Contact</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="font-display font-semibold text-white mb-3 text-sm uppercase tracking-wider">Get In Touch</p>
+      <p class="text-sm text-slate-400 mb-1">afomiyaketsella12@gmail.com</p>
+      <p class="text-sm text-slate-400">+251 906956012</p>
+    </div>
+  </div>
+  <div class="max-w-7xl mx-auto border-t border-white/10 mt-10 pt-6 flex flex-col md:flex-row justify-between items-center gap-3 text-xs text-slate-500">
+    <p>&copy; <span id="year"></span> Afomiya Ketsella. All rights reserved.</p>
+    <p>Designed with professionalism and passion.</p>
+  </div>
+</footer>
+
+<!-- Back to top -->
+<button id="backToTop" aria-label="Back to top" class="fixed bottom-7 right-7 w-12 h-12 rounded-full bg-[var(--gold)] text-[var(--navy)] grid place-items-center shadow-lg opacity-0 invisible translate-y-3 z-40 hover:-translate-y-1 transition-all">
+  <i data-lucide="arrow-up" class="w-5 h-5"></i>
+</button>
+
+<script>
+/* ---------- DATA ---------- */
+const skills = [
+  ["message-square","Communication"], ["compass","Leadership"], ["headset","Customer Service"],
+  ["users","Teamwork"], ["puzzle","Problem Solving"], ["clock","Time Management"],
+  ["file-spreadsheet","Microsoft Office"], ["briefcase","Business Administration"], ["megaphone","Marketing"],
+  ["user-check","HR Support"], ["file-text","Report Writing"], ["layout-grid","Organization"],
+  ["keyboard","Data Entry"], ["brain","Critical Thinking"], ["shuffle","Adaptability"]
+];
+const strengths = [
+  ["shield-check","Professional Ethics"], ["sun","Positive Attitude"], ["rocket","Fast Learning"],
+  ["badge-check","Responsibility"], ["move","Flexibility"], ["scale","Decision Making"],
+  ["layout-grid","Organization"], ["search","Attention to Detail"]
+];
+const certificates = [
+  ["award","Certificate Placeholder 1","Upload your certificate to feature it here"],
+  ["award","Certificate Placeholder 2","Upload your certificate to feature it here"],
+  ["award","Certificate Placeholder 3","Upload your certificate to feature it here"]
+];
+const languages = [
+  ["English", 90], ["Amharic", 100], ["Afaan Oromo", 85]
+];
+const services = [
+  ["clipboard-list","Administrative Support","Organized, detail-driven support to keep daily operations running smoothly."],
+  ["headset","Customer Service","Friendly, professional communication that keeps clients and stakeholders satisfied."],
+  ["users","Human Resource Assistance","Support with onboarding, coordination, and day-to-day HR administration."],
+  ["megaphone","Marketing Support","Assistance with campaigns, content coordination, and brand communication."],
+  ["building-2","Office Coordination","Efficient scheduling, coordination, and workplace organization."],
+  ["file-text","Documentation & Reporting","Clear, accurate reports and documentation for informed decision-making."]
+];
+const whyHire = [
+  ["hand-heart","Strong Work Ethic","Reliable, dedicated, and committed to doing every task with care."],
+  ["message-circle","Excellent Communication","Clear, professional communication across teams and stakeholders."],
+  ["shuffle","Adaptable","Comfortable adjusting to new tools, processes, and environments."],
+  ["users","Team-Oriented","Collaborative by nature, and energized by shared goals."],
+  ["briefcase","Professional Mindset","Approaches every task with structure, discipline, and accountability."],
+  ["zap","Quick Learner","Picks up new systems and responsibilities with speed and confidence."]
+];
+
+/* ---------- RENDER ---------- */
+function iconTag(name, cls){ return `<i data-lucide="${name}" class="${cls}"></i>`; }
+
+document.getElementById('skillsGrid').innerHTML = skills.map((s,i)=>`
+  <div class="reveal-scale lift bg-white rounded-2xl border border-[var(--gold)]/15 p-5 text-center" style="transition-delay:${(i%5)*70}ms">
+    <div class="w-11 h-11 mx-auto mb-3 rounded-xl bg-[var(--gold)]/10 grid place-items-center">
+      ${iconTag(s[0], "w-5 h-5 text-[var(--gold)]")}
+    </div>
+    <p class="text-sm font-medium">${s[1]}</p>
+  </div>`).join('');
+
+document.getElementById('strengthsGrid').innerHTML = strengths.map((s,i)=>`
+  <div class="reveal-scale lift glass rounded-2xl p-6 text-center" style="transition-delay:${(i%4)*80}ms">
+    <div class="w-12 h-12 mx-auto mb-4 rounded-full bg-[var(--gold)]/15 grid place-items-center">
+      ${iconTag(s[0], "w-5 h-5 text-[var(--gold)]")}
+    </div>
+    <p class="text-white font-display font-medium text-sm">${s[1]}</p>
+  </div>`).join('');
+
+document.getElementById('certGrid').innerHTML = certificates.map((c,i)=>`
+  <div class="reveal-scale lift bg-white rounded-2xl border-2 border-dashed border-[var(--gold)]/40 p-8 text-center" style="transition-delay:${i*90}ms">
+    <div class="w-14 h-14 mx-auto mb-4 rounded-full bg-[var(--gold)]/10 grid place-items-center">
+      ${iconTag(c[0], "w-6 h-6 text-[var(--gold)]")}
+    </div>
+    <p class="font-display font-semibold mb-1">${c[1]}</p>
+    <p class="text-slate-400 text-xs">${c[2]}</p>
+  </div>`).join('');
+
+document.getElementById('langList').innerHTML = languages.map((l,i)=>`
+  <div class="reveal" style="transition-delay:${i*100}ms">
+    <div class="flex justify-between mb-2 text-sm font-medium">
+      <span>${l[0]}</span><span class="text-[var(--gold)]">${l[1]}%</span>
+    </div>
+    <div class="w-full h-2.5 rounded-full bg-slate-200 overflow-hidden">
+      <div class="lang-bar-fill h-full rounded-full bg-gradient-to-r from-[var(--gold)] to-[var(--gold-soft)]" data-width="${l[1]}"></div>
+    </div>
+  </div>`).join('');
+
+document.getElementById('servicesGrid').innerHTML = services.map((s,i)=>`
+  <div class="reveal-scale lift glass rounded-2xl p-7" style="transition-delay:${(i%3)*90}ms">
+    <div class="w-12 h-12 mb-4 rounded-xl bg-[var(--gold)]/15 grid place-items-center">
+      ${iconTag(s[0], "w-5 h-5 text-[var(--gold)]")}
+    </div>
+    <h3 class="font-display font-semibold text-white mb-2">${s[1]}</h3>
+    <p class="text-slate-400 text-sm leading-relaxed">${s[2]}</p>
+  </div>`).join('');
+
+document.getElementById('whyGrid').innerHTML = whyHire.map((w,i)=>`
+  <div class="reveal-scale lift bg-white rounded-2xl border border-[var(--gold)]/15 p-7 relative overflow-hidden" style="transition-delay:${(i%3)*90}ms">
+    <div class="absolute -top-6 -right-6 w-20 h-20 rounded-full bg-[var(--gold)]/10"></div>
+    <div class="w-12 h-12 mb-4 rounded-xl bg-[var(--navy)] grid place-items-center relative">
+      ${iconTag(w[0], "w-5 h-5 text-[var(--gold)]")}
+    </div>
+    <h3 class="font-display font-semibold mb-2 relative">${w[1]}</h3>
+    <p class="text-slate-500 text-sm leading-relaxed relative">${w[2]}</p>
+  </div>`).join('');
+
+lucide.createIcons();
+
+/* ---------- LOADER ---------- */
+window.addEventListener('load', ()=>{
+  const loader = document.getElementById('loader');
+  setTimeout(()=>{
+    loader.style.opacity = '0';
+    loader.style.visibility = 'hidden';
+    setTimeout(()=> loader.remove(), 700);
+  }, 500);
+});
+
+/* ---------- SCROLL PROGRESS ---------- */
+const progressBar = document.getElementById('scroll-progress');
+window.addEventListener('scroll', ()=>{
+  const h = document.documentElement;
+  const scrolled = (h.scrollTop) / (h.scrollHeight - h.clientHeight) * 100;
+  progressBar.style.width = scrolled + '%';
+});
+
+/* ---------- NAVBAR STYLE ON SCROLL ---------- */
+const navbar = document.getElementById('navbar');
+const brand = document.getElementById('brand');
+function updateNavbarStyle(){
+  if(window.scrollY > 60){
+    navbar.classList.add('bg-white/85','backdrop-blur-md','shadow-md');
+    navbar.querySelectorAll('.nav-link, .mobile-link').forEach(el=> el.classList.add('text-[var(--navy)]'));
+  } else {
+    navbar.classList.remove('bg-white/85','backdrop-blur-md','shadow-md');
+    navbar.querySelectorAll('.nav-link, .mobile-link').forEach(el=> el.classList.remove('text-[var(--navy)]'));
+  }
+}
+window.addEventListener('scroll', updateNavbarStyle);
+updateNavbarStyle();
+document.querySelectorAll('.nav-link, .mobile-link, #brand').forEach(el=>{
+  if(!document.documentElement.classList.contains('nav-init')){ /* noop */ }
+});
+// default text color for nav links (white on hero, navy after scroll)
+document.querySelectorAll('.nav-link, .mobile-link').forEach(el=> el.classList.add('text-white'));
+function refreshNavColors(){
+  const scrolled = window.scrollY > 60;
+  document.querySelectorAll('.nav-link, .mobile-link').forEach(el=>{
+    el.classList.toggle('text-white', !scrolled);
+    el.classList.toggle('text-[var(--navy)]', scrolled);
+  });
+}
+window.addEventListener('scroll', refreshNavColors);
+refreshNavColors();
+
+/* ---------- MOBILE MENU ---------- */
+const menuBtn = document.getElementById('menuBtn');
+const mobileMenu = document.getElementById('mobileMenu');
+menuBtn.addEventListener('click', ()=>{
+  mobileMenu.classList.toggle('hidden');
+  mobileMenu.classList.toggle('flex');
+});
+document.querySelectorAll('.mobile-link').forEach(l=> l.addEventListener('click', ()=>{
+  mobileMenu.classList.add('hidden'); mobileMenu.classList.remove('flex');
+}));
+
+/* ---------- ACTIVE SECTION HIGHLIGHT ---------- */
+const sections = document.querySelectorAll('section[id]');
+const navAnchors = document.querySelectorAll('.nav-link, .mobile-link');
+const navObserver = new IntersectionObserver((entries)=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      const id = entry.target.getAttribute('id');
+      navAnchors.forEach(a=>{
+        a.classList.toggle('active', a.getAttribute('href') === '#' + id);
+      });
+    }
+  });
+}, { rootMargin: '-45% 0px -45% 0px' });
+sections.forEach(s=> navObserver.observe(s));
+
+/* ---------- REVEAL ON SCROLL ---------- */
+const revealEls = document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-scale');
+const revealObserver = new IntersectionObserver((entries)=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      entry.target.classList.add('in');
+      revealObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.15 });
+revealEls.forEach(el=> revealObserver.observe(el));
+
+/* ---------- LANGUAGE BARS ---------- */
+const langBars = document.querySelectorAll('.lang-bar-fill');
+const langObserver = new IntersectionObserver((entries)=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      entry.target.style.width = entry.target.dataset.width + '%';
+      langObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.4 });
+langBars.forEach(b=> langObserver.observe(b));
+
+/* ---------- TYPING EFFECT ---------- */
+const typingWords = ["Management Graduate", "Aspiring Business Professional", "Organized. Driven. Ready."];
+const typingEl = document.getElementById('typingText');
+let wIdx = 0, cIdx = 0, deleting = false;
+function typeLoop(){
+  const word = typingWords[wIdx];
+  if(!deleting){
+    cIdx++;
+    typingEl.textContent = word.slice(0, cIdx);
+    if(cIdx === word.length){ deleting = true; setTimeout(typeLoop, 1400); return; }
+  } else {
+    cIdx--;
+    typingEl.textContent = word.slice(0, cIdx);
+    if(cIdx === 0){ deleting = false; wIdx = (wIdx+1) % typingWords.length; }
+  }
+  setTimeout(typeLoop, deleting ? 40 : 85);
+}
+typeLoop();
+
+/* ---------- BACK TO TOP ---------- */
+const backToTop = document.getElementById('backToTop');
+window.addEventListener('scroll', ()=>{
+  if(window.scrollY > 500){
+    backToTop.classList.remove('opacity-0','invisible','translate-y-3');
+  } else {
+    backToTop.classList.add('opacity-0','invisible','translate-y-3');
+  }
+});
+backToTop.addEventListener('click', ()=> window.scrollTo({top:0, behavior:'smooth'}));
+
+/* ---------- DARK MODE ---------- */
+const themeToggle = document.getElementById('themeToggle');
+const themeIcon = document.getElementById('themeIcon');
+function setTheme(dark){
+  document.documentElement.classList.toggle('dark', dark);
+  themeIcon.setAttribute('data-lucide', dark ? 'sun' : 'moon');
+  lucide.createIcons();
+}
+themeToggle.addEventListener('click', ()=> setTheme(!document.documentElement.classList.contains('dark')));
+
+/* ---------- CONTACT FORM VALIDATION ---------- */
+const form = document.getElementById('contactForm');
+const successMsg = document.getElementById('formSuccess');
+form.addEventListener('submit', (e)=>{
+  e.preventDefault();
+  let valid = true;
+  const fname = document.getElementById('fname');
+  const femail = document.getElementById('femail');
+  const fsubject = document.getElementById('fsubject');
+  const fmessage = document.getElementById('fmessage');
+  const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+  [ [fname, fname.value.trim().length > 1],
+    [femail, emailRe.test(femail.value.trim())],
+    [fsubject, fsubject.value.trim().length > 1],
+    [fmessage, fmessage.value.trim().length > 4] ].forEach(([field, ok])=>{
+      const errEl = field.parentElement.querySelector('.err');
+      if(!ok){
+        valid = false;
+        field.classList.add('border-red-400');
+        errEl.classList.remove('hidden');
+      } else {
+        field.classList.remove('border-red-400');
+        errEl.classList.add('hidden');
+      }
+  });
+
+  if(valid){
+    successMsg.classList.remove('hidden');
+    form.reset();
+    setTimeout(()=> successMsg.classList.add('hidden'), 5000);
+  }
+});
+
+/* ---------- DOWNLOAD CV PLACEHOLDER ---------- */
+document.getElementById('downloadCvBtn').addEventListener('click', () => {
+    window.open("Afomiya's management CV.pdf");
+});
+
+document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
